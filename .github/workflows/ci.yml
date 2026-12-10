@@ -42,16 +42,22 @@ jobs:
       - name: dependency audit
         if: ${{ !cancelled() }}
         run: pip-audit -r requirements.txt
+
   image:
     needs: verify
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
       packages: write
+      id-token: write
+      attestations: write
+
     outputs:
       image: ${{ steps.name.outputs.image }}
       digest: ${{ steps.push.outputs.digest }}
+
     steps:
       - uses: actions/checkout@v6
 
@@ -73,3 +79,9 @@ jobs:
           push: true
           tags: ${{ steps.name.outputs.image }}:${{ github.sha }}
           build-args: BUILD_SHA=${{ github.sha }}
+
+      - uses: actions/attest@v4
+        with:
+          subject-name: ${{ steps.name.outputs.image }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
