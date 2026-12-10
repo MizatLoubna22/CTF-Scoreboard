@@ -25,7 +25,7 @@ spec:
 
       containers:
         - name: app
-          image: ghcr.io/mizatloubna22/ctf-scoreboard:d46ab3c4f2134e6cfd55f0a08eda5be39cbf15d1
+          image: ghcr.io/mizatloubna22/ctf-scoreboard@sha256:7e9eaf6780377f23dcc36ac06444aef52234530475e373a387bc3bcc5655d305
           ports:
             - name: http
               containerPort: 8000
